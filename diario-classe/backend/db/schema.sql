@@ -1,0 +1,61 @@
+CREATE TABLE IF NOT EXISTS turma (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ano INTEGER NOT NULL,
+  serie TEXT NOT NULL,
+  turma TEXT NOT NULL,
+  disciplina TEXT NOT NULL,
+  professor TEXT
+);
+
+CREATE TABLE IF NOT EXISTS aluno (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  turma_id INTEGER NOT NULL REFERENCES turma(id),
+  numero INTEGER NOT NULL,
+  nome TEXT NOT NULL,
+  genero TEXT,
+  status TEXT NOT NULL DEFAULT 'ativo'
+);
+
+CREATE TABLE IF NOT EXISTS frequencia (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  aluno_id INTEGER NOT NULL REFERENCES aluno(id),
+  bimestre INTEGER NOT NULL,
+  data TEXT NOT NULL,
+  presenca TEXT NOT NULL DEFAULT 'C'
+);
+
+CREATE TABLE IF NOT EXISTS nota (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  aluno_id INTEGER NOT NULL REFERENCES aluno(id),
+  bimestre INTEGER NOT NULL,
+  pontos_extras REAL,
+  t1 REAL,
+  t2 REAL,
+  avm REAL,
+  avb REAL,
+  nota_recuperacao REAL,
+  UNIQUE(aluno_id, bimestre)
+);
+
+CREATE TABLE IF NOT EXISTS conceito_final (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  aluno_id INTEGER NOT NULL UNIQUE REFERENCES aluno(id),
+  pontos_extras REAL,
+  nota_exame_final REAL
+);
+
+CREATE TABLE IF NOT EXISTS conteudo (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  turma_id INTEGER NOT NULL REFERENCES turma(id),
+  bimestre INTEGER NOT NULL,
+  data TEXT NOT NULL,
+  descricao TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ocorrencia (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  aluno_id INTEGER NOT NULL REFERENCES aluno(id),
+  bimestre INTEGER NOT NULL,
+  descricao TEXT NOT NULL,
+  data TEXT NOT NULL
+);
